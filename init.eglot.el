@@ -698,25 +698,26 @@ window, it is deleted with `delete-window` function."
 ;; 2) open dconf-editor and search for "font" in search bar. terminal profiles will pop up
 ;; 3) copy the name of the font above to the 'font' menu
 ;; 4) change terminal profile, then change back
-(use-package telephone-line
-  :ensure t
-  :config (telephone-line-mode))
-;; (use-package doom-modeline
+;; (use-package telephone-line
 ;;   :ensure t
-;;   ;; :init 
-;;   :config
-;;   (setq doom-modeline-buffer-file-name-style 'relative-to-project)
-;;   (setq doom-modeline-bar-width 4)
-;;   (setq doom-modeline-height 20)
-;;   (setq doom-line-numbers-style 'relative)
-;;   (setq doom-modeline-major-mode-icon t)
-;;   (setq doom-modeline-buffer-state-icon t)
-;;   (setq doom-modeline-major-mode-color-icon t)
-;;   (setq doom-modeline-project-detection 'project)
-;;   (setq doom-modeline-highlight-modified-buffer-name t)
-;;   (setq find-file-visit-truename t)
-;;   (doom-modeline-mode 1)
-;;   )
+;;   :config (telephone-line-mode))
+
+(use-package doom-modeline
+  :ensure t
+  ;; :init 
+  :config
+  (setq doom-modeline-buffer-file-name-style 'relative-to-project)
+  (setq doom-modeline-bar-width 4)
+  (setq doom-modeline-height 20)
+  (setq doom-line-numbers-style 'relative)
+  (setq doom-modeline-major-mode-icon t)
+  (setq doom-modeline-buffer-state-icon t)
+  (setq doom-modeline-major-mode-color-icon t)
+  (setq doom-modeline-project-detection 'project)
+  (setq doom-modeline-highlight-modified-buffer-name t)
+  (setq find-file-visit-truename t)
+  (doom-modeline-mode 1)
+  )
 
 ;; I get errors with maple modeline
 
