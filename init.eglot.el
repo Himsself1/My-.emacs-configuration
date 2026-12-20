@@ -992,6 +992,35 @@ The DWIM behaviour of this command is as follows:
 		  )
   )
 
+(use-package dired+
+  :ensure nil
+  :init
+  (let* ((dired+-dir (expand-file-name "lisp/" user-emacs-directory))
+         (dired+-file (expand-file-name "dired+.el" dired+-dir))
+         (dired+-url "https://www.emacswiki.org/emacs/download/dired%2b.el"))
+    ;; Create the directory if necessary.
+    (unless (file-directory-p dired+-dir)
+      (make-directory dired+-dir t))
+    ;; Download Dired+ if it is not already present.
+    (unless (file-exists-p dired+-file)
+      (url-copy-file dired+-url dired+-file t))
+    ;; Make the library available to Emacs.
+    (add-to-list 'load-path dired+-dir))
+  :hook
+  (dired-mode . (lambda ()
+                  (require 'dired+))))
+
+(use-package dired-git-info
+  :ensure t
+  :after dired
+  :bind
+  (:map dired-mode-map
+        (")" . dired-git-info-mode))
+  :config
+  ;; Automatically enable in Git repositories.
+  (add-hook 'dired-after-readin-hook
+            #'dired-git-info-auto-enable))
+
 ;; (use-package casual-dired
 ;;   :straight (casual-dired
 ;; 	     :type git
