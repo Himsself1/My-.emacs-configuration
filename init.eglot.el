@@ -1010,7 +1010,7 @@ The DWIM behaviour of this command is as follows:
   (dired-mode . (lambda ()
                   (require 'dired+)))
   :config
-  (define-key dired-mode-map (kbd "M-O") nil)))
+  (define-key dired-mode-map (kbd "M-O") nil))
 
 (use-package dired-git-info
   :ensure t
